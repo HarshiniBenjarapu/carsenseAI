@@ -1,0 +1,16 @@
+# requirements.txt — Python packages needed for CarSense AI Backend
+
+# FastAPI: The modern, fast web framework for building our REST APIs
+fastapi>=0.115.0
+
+# Uvicorn: The lightning-fast ASGI web server that runs FastAPI
+uvicorn[standard]>=0.30.0
+
+# Pydantic: Data validation and schema settings using Python type annotations
+pydantic>=2.10.0
+
+# python-dotenv: Reads key-value pairs from a .env file and sets them as environment variables
+python-dotenv>=1.0.0
+
+# google-genai: The official Google GenAI SDK to interact with the Gemini API
+google-genai>=1.0.0

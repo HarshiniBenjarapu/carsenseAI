@@ -1,0 +1,132 @@
+/* 
+  globals.css — This file sets the base styles for the ENTIRE website.
+  Every page in CarSense AI will use these styles automatically.
+  Think of this as the "default look" of our app.
+*/
+
+/* Import Tailwind CSS — this gives us all the shortcut styling classes */
+@import "tailwindcss";
+
+/* 
+  :root means "apply these to the whole page".
+  We define our CarSense AI color variables here so we can reuse them everywhere.
+  This is our DARK MODE theme — like a car cockpit at night.
+*/
+:root {
+  /* The main background color — very dark, almost black (like a cockpit) */
+  --background: #090D16;
+
+  /* The color for card/panel backgrounds — slightly lighter dark */
+  --card-bg: #111827;
+
+  /* Main text color — crisp off-white so it's easy to read on dark background */
+  --foreground: #F3F4F6;
+
+  /* Secondary text — muted gray for labels and less important info */
+  --muted: #9CA3AF;
+
+  /* Brand color — Electric Teal/Cyan (the CarSense AI accent color) */
+  --accent: #0EA5E9;
+
+  /* Bright cyan variant for glowing effects */
+  --accent-glow: #00F0FF;
+
+  /* Green = everything is healthy/normal */
+  --status-good: #10B981;
+
+  /* Yellow/Orange = warning, needs attention soon */
+  --status-warn: #F59E0B;
+
+  /* Red = critical, urgent problem */
+  --status-critical: #EF4444;
+
+  /* Border color — subtle dark line to separate sections */
+  --border: #1F2937;
+}
+
+/* 
+  @theme tells Tailwind to register our custom colors 
+  so we can use them like: bg-background, text-foreground, etc.
+*/
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card-bg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-glow: var(--accent-glow);
+  --color-status-good: var(--status-good);
+  --color-status-warn: var(--status-warn);
+  --color-status-critical: var(--status-critical);
+  --color-border: var(--border);
+}
+
+/* 
+  Apply dark background and text color to the entire page body.
+  Every page in CarSense AI will have this dark cockpit look.
+*/
+body {
+  background: var(--background);    /* Dark background — like a car cockpit */
+  color: var(--foreground);         /* Light text — easy to read in dark mode */
+  font-family: 'Inter', Arial, Helvetica, sans-serif; /* Clean modern font */
+  min-height: 100vh;                /* Make sure the page always fills the full screen height */
+  margin: 0;                        /* Remove default browser margin */
+  padding: 0;                       /* Remove default browser padding */
+}
+
+/* 
+  Custom scrollbar styling — makes the scrollbar match our dark theme.
+  Without this, browsers show an ugly light scrollbar on dark pages.
+*/
+::-webkit-scrollbar {
+  width: 6px;  /* Vertical scrollbar width */
+  height: 4px; /* Horizontal scrollbar height (thin) */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* Transparent track so it doesn't create bright blocks */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2937;    /* Subtle dark border tone instead of bright neon */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent); /* Lights up to brand teal only when hovered */
+}
+
+/* Hide scrollbar utility for clean mobile chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 
+  Smooth scrolling — when user clicks a link that jumps to a section,
+  it scrolls smoothly instead of jumping instantly.
+*/
+html {
+  scroll-behavior: smooth;
+}
+
+/* 
+  Remove default styling from links (blue underline etc.)
+  We'll style links ourselves in each component.
+*/
+a {
+  color: inherit;         /* Use the same color as surrounding text */
+  text-decoration: none;  /* Remove the default underline */
+}
+
+/* 
+  Box-sizing border-box — this makes it easier to calculate widths.
+  For example: a box with width 100px and 10px padding 
+  stays 100px wide total (instead of becoming 120px).
+*/
+*, *::before, *::after {
+  box-sizing: border-box;
+}
